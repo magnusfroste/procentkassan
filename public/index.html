@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Procentkassan – rabatt, höjning och förändringsfaktor, åk 7–9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Träna procent och förändringsfaktor: välj faktorn och räkna ut priset i kassan. Rabatt, höjning och baklängesräkning. Matematik åk 7–9.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="hud">
+  <div id="hudVanster">
+    <span id="nivaText">Nivå 1</span>
+    <span class="stjarna" aria-hidden="true">⭐</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  </div>
+  <div id="prickar" aria-hidden="true"></div>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+<div id="framsteg" aria-hidden="true"></div>
+
+<main id="spel" hidden>
+  <section id="fraga" aria-live="polite">
+    <div id="varaRad">
+      <svg id="vara" viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <div id="varaText">
+        <span id="varaNamn">Tröja</span>
+        <span id="prisStort">480 kr</span>
+      </div>
+      <span id="andring" class="rabatt">−25 %</span>
+    </div>
+    <p id="fragTexte">Vad blir priset?</p>
+  </section>
+
+  <section id="kassa" aria-label="räkna i kassan">
+    <div id="formel">
+      <span id="prisIn" class="tal">480 kr</span>
+      <span class="ganger" aria-hidden="true">×</span>
+      <button id="faktorSlot" type="button" class="slot" aria-label="förändringsfaktor, inte vald">?</button>
+      <span class="ganger" aria-hidden="true">=</span>
+      <button id="prisSlot" type="button" class="slot" aria-label="priset, inte valt">?</button>
+    </div>
+    <div id="stegText" aria-hidden="true">1. Välj faktor &nbsp;·&nbsp; 2. Välj pris</div>
+  </section>
+
+  <div id="faktorRad" class="rad" aria-label="välj förändringsfaktor"></div>
+  <div id="prisRad" class="rad" aria-label="välj pris"></div>
+
+  <div id="botten">
+    <svg id="kotten" viewBox="0 0 120 130" aria-hidden="true"></svg>
+    <div id="aterkoppling" aria-live="polite"></div>
+    <div id="visning" aria-hidden="true"></div>
+  </div>
+</main>
+
+<section id="startskarm">
+  <div class="start-inner">
+    <svg id="kottenStart" viewBox="0 0 120 130" aria-hidden="true"></svg>
+    <h1>Procentkassan</h1>
+    <p class="ingress">Du sitter i kassan. Välj förändringsfaktorn och räkna ut vad varan kostar
+      efter rean eller höjningen. Sist gäller det att räkna baklänges.</p>
+    <ul class="sa-funkar">
+      <li>Tryck på faktorn – 25 procents rabatt betyder att du betalar 0,75 av priset.</li>
+      <li>Tryck sedan på priset som stämmer.</li>
+      <li>Fel svar kostar ingenting – du får en förklaring och provar igen.</li>
+    </ul>
+    <button id="play" type="button">Spela</button>
+    <details class="larare">
+      <summary>För lärare</summary>
+      <p><strong>Ämne och år:</strong> Matematik, åk 7–9. En mekanik, sex varor per nivå,
+        cirka tre minuter per nivå – 18 uppgifter på en runda.</p>
+      <p><strong>Lgr22:</strong> MA.7-9.5.3 – ”Procent och förändringsfaktor för att uttrycka
+        förändring samt beräkningar med procent i vardagliga situationer och inom olika
+        ämnesområden.” (Skolverket, centralt innehåll Matematik åk 7–9.)</p>
+      <p>Nivå 1 tar jämna procenttal, nivå 2 udda rabatter och höjningar, nivå 3 vänder på
+        uppgiften: priset efter ändringen är känt och eleven räknar baklänges till priset före.
+        Alla tal är räknade i <code>generate.py</code> och kontrolleras oberoende av
+        <code>verify.cjs</code>; varje svar är ett helt krontal.</p>
+      <p>Ingen inloggning, ingen reklam, inga länkar ut, inga uppgifter om barn sparas.</p>
+    </details>
+  </div>
+</section>
+
+<div id="klart" hidden>
+  <div class="klart-inner">
+    <p id="klartStjarnor" class="klart-stjarnor">⭐</p>
+    <h2 id="klartTitel">Nivå 1 klar!</h2>
+    <p id="klartText"></p>
+    <button id="klartKnapp" type="button">Nästa nivå</button>
+    <button id="klartIgen" type="button" class="svag">Spela nivån igen</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.com/kotten.js" defer></script>
+</body>
+</html>
