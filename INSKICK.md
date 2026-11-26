@@ -4,7 +4,7 @@
 |---|---|
 | Titel | Procentkassan – rabatt, höjning och förändringsfaktor |
 | Kort beskrivning | Välj förändringsfaktorn och räkna ut priset i kassan. Procent åk 7–9. |
-| URL | https://procentkassan.shipholm.dev (branded: https://procentkassan.skolappar.com efter godkännande) |
+| URL | https://procentkassan.shipholm.dev (branded: https://procentkassan.skolappar.org efter godkännande) |
 | Ämne | Matte |
 | Årskurs | 7–9 |
 | Typ | Öva |
